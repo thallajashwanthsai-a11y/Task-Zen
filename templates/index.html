@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task-Zen | Find Focus in Every Task</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+                <div>
+                    <h1>Task-Zen</h1>
+                    <p>Find focus in every task.</p>
+                </div>
+            </div>
+
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h2>Make today <span>count.</span></h2>
+                <p class="welcome-text">
+                    Organize your priorities, stay focused,
+                    and turn your plans into progress.
+                </p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h3 id="totalTasks">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h3 id="completedTasks">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h3 id="pendingTasks">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Progress</p>
+                <h3 id="progressPercent">0%</h3>
+            </div>
+
+        </section>
+
+        <main class="main-content">
+
+            <section class="task-form-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PLAN YOUR DAY</p>
+                        <h2>Add a new task</h2>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <input
+                        type="hidden"
+                        id="taskId"
+                    >
+
+                    <label for="taskTitle">Task title</label>
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="What needs to be done?"
+                        required
+                        maxlength="150"
+                    >
+
+                    <label for="taskDescription">Description</label>
+                    <textarea
+                        id="taskDescription"
+                        placeholder="Add some details..."
+                        rows="3"
+                    ></textarea>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="taskDate">Due date</label>
+                            <input
+                                type="date"
+                                id="taskDate"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="submitButton">
+                            + Add Task
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEditButton"
+                            class="cancel-button"
+                            hidden
+                        >
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="task-list-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROGRESS</p>
+                        <h2>My Tasks</h2>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+
+                    <button class="filter-button active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-button" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-button" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <div class="empty-state">
+                        <h3>Nothing here yet</h3>
+                        <p>Add your first task and start making progress.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Task-Zen © 2026 — Plan. Focus. Complete.</p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
